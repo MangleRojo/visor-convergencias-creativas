@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Anillo naranja exterior con hueco transparente (fill-rule evenodd) -->
+  <path
+    fill-rule="evenodd"
+    fill="#E8622A"
+    d="
+      M2,50 a48,48 0 1,0 96,0 a48,48 0 1,0 -96,0
+      M14,50 a36,36 0 1,0 72,0 a36,36 0 1,0 -72,0
+    "
+  />
+  <!-- Círculo naranja interior -->
+  <circle cx="50" cy="50" r="28" fill="#E8622A"/>
+</svg>

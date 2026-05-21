@@ -1,0 +1,778 @@
+/* ─── GOOGLE FONTS ──────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap');
+
+/* ─── DESIGN TOKENS — PALETA ARENA (default) ────── */
+:root {
+  --paper:      #FAF7F2;
+  --paper-2:    #EFE8DB;
+  --ink:        #0A2540;
+  --ink-soft:   #1E3652;
+  --senal:      #F26430;
+  --luz:        #E6B34A;
+  --cielo:      #00A676;
+  --line:       rgba(10, 37, 64, 0.14);
+  --line-strong: rgba(10, 37, 64, 0.4);
+  --muted:      rgba(10, 37, 64, 0.5);
+  
+  --ui-font:   'Space Grotesk', system-ui, sans-serif;
+  --body-font: 'Crimson Pro', Georgia, serif;
+  --mono-font: 'JetBrains Mono', ui-monospace, monospace;
+  
+  --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  --glass-bg: rgba(250, 247, 242, 0.85);
+  --glass-border: rgba(10, 37, 64, 0.1);
+}
+
+/* ─── PALETA NOCHE ──────────────────────────────── */
+[data-palette="noche"] {
+  --paper:      #0F0E17;
+  --paper-2:    #1A1926;
+  --ink:        #FFFFFE;
+  --ink-soft:   #D3D0C5;
+  --senal:      #FF8906;
+  --luz:        #E6B34A;
+  --cielo:      #7BDFF2;
+  --line:       rgba(255, 255, 254, 0.14);
+  --line-strong: rgba(255, 255, 254, 0.4);
+  --muted:      rgba(255, 255, 254, 0.5);
+  
+  --glass-bg: rgba(15, 14, 23, 0.85);
+  --glass-border: rgba(255, 255, 254, 0.1);
+}
+
+/* ─── BASE STYLES ───────────────────────────────── */
+* {
+  box-sizing: border-box;
+}
+
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--ui-font);
+  background-color: var(--paper);
+  color: var(--ink);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* A-Frame Camera & Canvas overlays */
+a-scene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* Hide A-Frame default VR button */
+.a-enter-vr {
+  display: none !important;
+}
+
+/* ─── UI LAYERS (Float on top of AR) ─────────────── */
+.ui-layer {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ui-layer * {
+  pointer-events: auto;
+}
+
+/* HEADER */
+header.ui-header {
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(to bottom, var(--paper) 40%, transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.brand span {
+  font-family: var(--mono-font);
+  font-size: 12px;
+  background: var(--line);
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: var(--ink-soft);
+}
+
+.header-controls {
+  display: flex;
+  gap: 12px;
+}
+
+/* GENERAL BUTTONS */
+.btn {
+  background: var(--paper-2);
+  color: var(--ink);
+  border: 1px solid var(--line-strong);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--senal);
+  color: var(--paper);
+  border-color: var(--senal);
+}
+
+.btn-primary:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.btn-toggle-active {
+  background: var(--cielo);
+  color: var(--paper);
+  border-color: var(--cielo);
+}
+
+/* SIDEBAR CONTROL PANEL */
+.sidebar {
+  top: 80px;
+  left: 24px;
+  bottom: 24px;
+  width: 360px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 24px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  overflow-y: auto;
+  max-height: calc(100% - 110px);
+}
+
+.sidebar h2 {
+  font-size: 20px;
+  margin: 0;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--ui-font);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin: 0 0 10px 0;
+  font-weight: 600;
+}
+
+/* CARD LIST & STATUS INDICATORS */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.02);
+  border: 1px solid var(--line);
+  transition: var(--transition);
+}
+
+.card-item:hover {
+  border-color: var(--line-strong);
+}
+
+.card-item.active {
+  background: rgba(0, 166, 118, 0.08);
+  border-color: var(--cielo);
+}
+
+[data-palette="noche"] .card-item.active {
+  background: rgba(123, 223, 242, 0.08);
+  border-color: var(--cielo);
+}
+
+.card-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-num {
+  font-family: var(--mono-font);
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--paper-2);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: var(--transition);
+}
+
+.active .status-dot {
+  background: var(--cielo);
+  box-shadow: 0 0 8px var(--cielo);
+}
+
+/* DETAIL PANEL FOR THE ACTIVE COORDENADA */
+.detail-panel {
+  background: var(--paper-2);
+  border-radius: 8px;
+  padding: 16px;
+  border-left: 3px solid var(--senal);
+  display: none;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.detail-panel.visible {
+  display: block;
+}
+
+.detail-num {
+  font-family: var(--mono-font);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--senal);
+}
+
+.detail-title {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 4px 0 8px 0;
+}
+
+.detail-excerpt {
+  font-family: var(--body-font);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* NETWORK INFO */
+.network-info {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.network-stats {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono-font);
+}
+
+/* RIGHT DRAWER - TARGET DOWNLOADS */
+.right-panel {
+  top: 80px;
+  right: 24px;
+  width: 320px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 20px;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.right-panel h3 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.target-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.target-thumb {
+  position: relative;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  aspect-ratio: 16/10;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.target-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition);
+}
+
+.target-thumb:hover {
+  border-color: var(--senal);
+}
+
+.target-thumb:hover img {
+  transform: scale(1.05);
+}
+
+.target-thumb-label {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(10, 37, 64, 0.85);
+  color: #fff;
+  font-family: var(--mono-font);
+  font-size: 9px;
+  padding: 2px 4px;
+  text-align: center;
+}
+
+/* INTERACTIVE SIMULATOR FOOTER PANEL */
+.simulator-panel {
+  left: 408px;
+  right: 368px;
+  bottom: 24px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  pointer-events: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sim-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sim-title {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.sim-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.sim-grid-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0,0,0,0.03);
+  border-radius: 8px;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  position: relative;
+  min-height: 160px;
+}
+
+.sim-table {
+  width: 100%;
+  height: 140px;
+  position: relative;
+  background-image: radial-gradient(var(--line-strong) 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.sim-card {
+  width: 80px;
+  height: 50px;
+  border-radius: 4px;
+  background: var(--paper-2);
+  border: 1px solid var(--line-strong);
+  position: absolute;
+  cursor: grab;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 6px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  user-select: none;
+}
+
+.sim-card:active {
+  cursor: grabbing;
+}
+
+.sim-card.active {
+  border-color: var(--senal);
+  box-shadow: 0 6px 15px rgba(242, 100, 48, 0.25);
+  background: var(--paper);
+}
+
+.sim-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sim-card-num {
+  font-family: var(--mono-font);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.sim-card-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.sim-card.active .sim-card-dot {
+  background: var(--senal);
+}
+
+.sim-card-title {
+  font-size: 8px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* Connections SVG Layer overlaying the simulation grid */
+.sim-svg-connections {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sim-svg-connections path {
+  fill: none;
+  stroke: var(--senal);
+  stroke-width: 2px;
+  stroke-dasharray: 4 4;
+  animation: strokeDash 10s linear infinite;
+  opacity: 0.65;
+}
+
+.sim-svg-connections path.active {
+  stroke-width: 3px;
+  stroke-dasharray: none;
+  opacity: 0.95;
+  stroke: var(--cielo);
+}
+
+/* SYSTEM STATUS BAR */
+.system-status {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  height: 36px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--glass-border);
+  border-radius: 6px;
+  display: none; /* Only used on mobile or small screens when layout changes */
+}
+
+/* DIALOG / MODAL (Instructions & Target Compiler guide) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(10, 37, 64, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-box {
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  width: 580px;
+  max-width: calc(100% - 40px);
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 85vh;
+  overflow-y: auto;
+  position: relative;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: var(--muted);
+  transition: var(--transition);
+}
+
+.modal-close:hover {
+  color: var(--ink);
+}
+
+.modal-box h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+.modal-body {
+  font-family: var(--body-font);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.modal-body code {
+  font-family: var(--mono-font);
+  font-size: 13px;
+  background: var(--paper-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--senal);
+}
+
+.modal-body ol, .modal-body ul {
+  padding-left: 20px;
+  margin: 10px 0;
+}
+
+.modal-body li {
+  margin-bottom: 8px;
+}
+
+/* PALETTE TOGGLE BUTTON */
+.palette-toggle {
+  background: var(--ink);
+  color: var(--paper);
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: var(--transition);
+}
+
+.palette-toggle:hover {
+  transform: scale(1.1);
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes strokeDash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* RESPONSIVE LAYOUT (Mobile AR Optimized) */
+@media (max-width: 1100px) {
+  header.ui-header {
+    padding: 12px 16px;
+  }
+  .sidebar {
+    top: 68px;
+    left: 16px;
+    bottom: 240px;
+    width: 300px;
+    padding: 16px;
+    font-size: 14px;
+  }
+  .right-panel {
+    top: 68px;
+    right: 16px;
+    width: 260px;
+    padding: 14px;
+  }
+  .simulator-panel {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    height: 200px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* On mobile, AR camera takes full screen. UI overlays are minimized */
+  
+  header.ui-header {
+    padding: 12px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, transparent 100%);
+    border-bottom: none;
+  }
+  
+  .brand h1 {
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.8);
+  }
+  
+  .brand span {
+    display: none; /* Hide version badge on mobile to save space */
+  }
+  
+  .header-controls .btn {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  
+  .header-controls .btn span {
+    display: none; /* Hide emoji icons on mobile buttons */
+  }
+
+  /* Sidebar becomes a bottom sheet drawer */
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 40vh;
+    border-radius: 20px 20px 0 0;
+    padding: 16px;
+    border: none;
+    border-top: 1px solid var(--glass-border);
+    box-shadow: 0 -10px 40px rgba(0,0,0,0.2);
+    background: var(--glass-bg);
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+
+  .sidebar h2 {
+    font-size: 16px;
+    padding-bottom: 8px;
+  }
+
+  .card-item {
+    padding: 8px 12px;
+  }
+  
+  .card-title {
+    font-size: 12px;
+  }
+
+  /* Hide Simulator and Target downloads on mobile, AR is priority */
+  .right-panel,
+  .simulator-panel {
+    display: none !important;
+  }
+
+  .modal-box {
+    width: 90%;
+    padding: 20px;
+    margin: 10px;
+  }
+}

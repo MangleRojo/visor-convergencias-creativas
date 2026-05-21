@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es" data-palette="arena">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/cards/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visor AR — Convergencias Creativas</title>
+    <link rel="stylesheet" href="/src/style.css" />
+    
+    <!-- A-Frame (Needed by MindAR) -->
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    
+    <!-- MindAR Image-Aframe -->
+    <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  </head>
+  <body>
+    <!-- ─── AR SCENE ──────────────────────────────────────────────────────── -->
+    <!-- autoStart: false allows manual triggering so the camera doesn't start without consent -->
+    <a-scene
+      id="ar-scene"
+      mindar-image="imageTargetSrc: /targets.mind; maxTrack: 6; autoStart: false; filterMinCF: 0.0001; filterBeta: 0.001"
+      color-space="sRGB"
+      renderer="colorManagement: true, physicallyCorrectLights: true"
+      vr-mode-ui="enabled: false"
+      device-orientation-permission-ui="enabled: false"
+    >
+      <a-assets>
+        <!-- Preload any assets if necessary, using standard entities for custom shapes -->
+      </a-assets>
+
+      <a-camera id="ar-camera" position="0 0 0" look-controls="enabled: false"></a-camera>
+
+      <!-- Tracked Targets Entities (0 to 5) -->
+      <a-entity id="target-0" mindar-image-target="targetIndex: 0"></a-entity>
+      <a-entity id="target-1" mindar-image-target="targetIndex: 1"></a-entity>
+      <a-entity id="target-2" mindar-image-target="targetIndex: 2"></a-entity>
+      <a-entity id="target-3" mindar-image-target="targetIndex: 3"></a-entity>
+      <a-entity id="target-4" mindar-image-target="targetIndex: 4"></a-entity>
+      <a-entity id="target-5" mindar-image-target="targetIndex: 5"></a-entity>
+
+      <!-- Node Connections Container -->
+      <a-entity id="connections-3d"></a-entity>
+    </a-scene>
+
+    <!-- ─── UI INTERFACE LAYERS ───────────────────────────────────────────── -->
+    
+    <!-- HEADER -->
+    <header class="ui-layer ui-header">
+      <div class="brand">
+        <h1>Convergencias Creativas</h1>
+        <span>Visor AR v1.0</span>
+      </div>
+      <div class="header-controls">
+        <button id="btn-how-to" class="btn" title="Instrucciones">
+          <span>❔</span> Cómo usar
+        </button>
+        <button id="btn-mode-toggle" class="btn btn-primary">
+          <span>📹</span> Activar Cámara AR
+        </button>
+        <button id="btn-palette" class="palette-toggle" title="Cambiar paleta (Arena ◐ Noche)">
+          ◐
+        </button>
+      </div>
+    </header>
+
+    <!-- LEFT SIDEBAR: CONTROL & NETWORK STATUS -->
+    <aside class="ui-layer sidebar">
+      <h2>Red de Coordenadas</h2>
+      
+      <div>
+        <p class="section-title">Nodos de Información</p>
+        <div id="card-list" class="card-list">
+          <!-- Card items will be dynamically rendered here -->
+        </div>
+      </div>
+
+      <!-- Detail Card (displays content when a card is active) -->
+      <div id="detail-panel" class="detail-panel">
+        <div id="detail-num" class="detail-num">COORDENADA I</div>
+        <div id="detail-title" class="detail-title">Cargando...</div>
+        <div id="detail-excerpt" class="detail-excerpt">...</div>
+      </div>
+
+      <!-- Network Connections Status -->
+      <div class="network-info">
+        <div class="network-stats">
+          <span>Nodos Activos:</span>
+          <span id="stat-active-count">0 / 6</span>
+        </div>
+        <div class="network-stats">
+          <span>Conexiones:</span>
+          <span id="stat-connections-count">0</span>
+        </div>
+        <div class="network-stats" style="margin-top: 4px; font-size: 10px;">
+          <span>Estado del Visor:</span>
+          <span id="stat-visor-mode" style="color: var(--senal); font-weight: bold;">Simulador (Local)</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: TARGET CARDS DOWNLOAD -->
+    <section class="ui-layer right-panel">
+      <h3>Tarjetas de Rastreo</h3>
+      <p style="font-size: 12px; margin: 0; color: var(--muted); line-height: 1.4;">
+        Abre o descarga estas imágenes para escanearlas con tu cámara.
+      </p>
+      
+      <div class="target-grid">
+        <div class="target-thumb" data-index="0" title="Manifiesto">
+          <img src="/cards/hero.jpg" alt="Manifiesto" />
+          <div class="target-thumb-label">00. Manifiesto</div>
+        </div>
+        <div class="target-thumb" data-index="1" title="Coordenada I">
+          <img src="/cards/cabecera1.jpg" alt="Coordenada I" />
+          <div class="target-thumb-label">I. Proceso</div>
+        </div>
+        <div class="target-thumb" data-index="2" title="Coordenada II">
+          <img src="/cards/cabecera2.jpg" alt="Coordenada II" />
+          <div class="target-thumb-label">II. Co-crear</div>
+        </div>
+        <div class="target-thumb" data-index="3" title="Coordenada III">
+          <img src="/cards/cabecera3.jpg" alt="Coordenada III" />
+          <div class="target-thumb-label">III. Fricciones</div>
+        </div>
+        <div class="target-thumb" data-index="4" title="Coordenada IV">
+          <img src="/cards/cabecera4.jpg" alt="Coordenada IV" />
+          <div class="target-thumb-label">IV. Converger</div>
+        </div>
+        <div class="target-thumb" data-index="5" title="Coordenada V">
+          <img src="/cards/cabecera5.jpg" alt="Coordenada V" />
+          <div class="target-thumb-label">V. Continuo</div>
+        </div>
+      </div>
+      
+      <a href="/cards/cabecera1.jpg" id="btn-download-all" class="btn" style="text-align: center; justify-content: center; font-size: 12px;" target="_blank">
+        📥 Ver Imagen Seleccionada
+      </a>
+    </section>
+
+    <!-- FOOTER PANEL: INTERACTIVE TABLE SIMULATOR -->
+    <footer id="simulator-container" class="ui-layer simulator-panel">
+      <div class="sim-header">
+        <div>
+          <span class="sim-title">Mesa de Simulación Interactiva</span>
+          <span class="sim-subtitle">(Arrastra las tarjetas para crear conexiones flotantes)</span>
+        </div>
+        <div>
+          <button id="btn-sim-reset" class="btn" style="padding: 4px 10px; font-size: 11px;">Reestablecer</button>
+        </div>
+      </div>
+      
+      <div class="sim-grid-container">
+        <!-- SVG Connections Layer -->
+        <svg id="sim-svg" class="sim-svg-connections"></svg>
+        
+        <!-- Table Area -->
+        <div id="sim-table" class="sim-table">
+          <!-- Draggable cards will be placed here dynamically -->
+        </div>
+      </div>
+    </footer>
+
+    <!-- INSTRUCTIONS MODAL -->
+    <div id="how-to-modal" class="modal-overlay">
+      <div class="modal-box">
+        <button id="modal-close-btn" class="modal-close">&times;</button>
+        <h2>Cómo Usar el Visor AR</h2>
+        <div class="modal-body">
+          <p>Esta aplicación te permite visualizar el Dossier de Investigación de <strong>Convergencias Creativas</strong> como una red interactiva en Realidad Aumentada.</p>
+          
+          <h4 style="margin: 16px 0 8px 0; color: var(--senal);">Opción A: Modo Simulación (Por Defecto)</h4>
+          <p>Ideal si estás en tu computador de escritorio o no deseas usar la cámara:</p>
+          <ul>
+            <li>En la <strong>Mesa de Simulación</strong> en la parte inferior, haz doble clic en cualquier tarjeta para <strong>activarla/desactivarla</strong> en la red.</li>
+            <li>Arrastra las tarjetas con el mouse por el tablero para reorganizar la red.</li>
+            <li>Observa en la pantalla cómo se generan las conexiones y la información en el panel izquierdo según los nodos activos.</li>
+          </ul>
+
+          <h4 style="margin: 16px 0 8px 0; color: var(--senal);">Opción B: Modo Realidad Aumentada (Cámara)</h4>
+          <p>Para proyectar la red de información en tu mesa física:</p>
+          <ol>
+            <li>Haz clic en el botón <strong>Activar Cámara AR</strong> en la esquina superior derecha y autoriza los permisos.</li>
+            <li>Usa el panel de la derecha para descargar o visualizar las 6 imágenes de las tarjetas. Puedes imprimirlas o abrirlas en otro dispositivo (como tu teléfono celular).</li>
+            <li>Apunta tu cámara web hacia las tarjetas sobre tu mesa física.</li>
+            <li>Cuando la cámara reconozca dos o más tarjetas simultáneamente, verás emerger la red de conexiones interactiva flotando sobre ellas en 3D.</li>
+          </ol>
+
+          <h4 style="margin: 16px 0 8px 0; color: var(--senal);">Nota Técnica sobre Targets</h4>
+          <p>Para usar tus propias tarjetas impresas, debes compilar un archivo <code>targets.mind</code> usando el <a href="https://hiukim.github.io/mind-ar-js-doc/tools/compile" target="_blank" style="color: var(--cielo); text-decoration: underline;">Compilador Web de MindAR</a> y guardarlo en el directorio <code>public/targets.mind</code> de este proyecto.</p>
+        </div>
+        <button id="modal-ok-btn" class="btn btn-primary" style="margin-top: 8px; justify-content: center;">¡Entendido!</button>
+      </div>
+    </div>
+
+    <!-- MAIN APP SCRIPT -->
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
